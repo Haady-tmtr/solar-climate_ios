@@ -1,48 +1,37 @@
 import Foundation
 
-enum PowerErreur: Error {
-    case urlInvalide
-    case reponseInvalide
-}
+// Recupere les donnees de NASA POWER pour un lieu (comme PostsService dans le cours)
+struct PowerService {
+    var client = APIClient(baseURL: URL(string: "https://power.larc.nasa.gov")!)
 
-class PowerService {
-    static let shared = PowerService()
+    // cache : un lieu deja charge n'est pas redemande a la nasa
+    static var cache: [String: PowerDonnees] = [:]
 
-    // on garde les reponses pour ne pas rappeler l'api pour le meme lieu
-    private var cache: [String: PowerDonnees] = [:]
+    func donnees(latitude: Double, longitude: Double) async throws -> PowerDonnees {
+        let lat = String(format: "%.2f", latitude)
+        let lon = String(format: "%.2f", longitude)
 
-    func charger(latitude: Double, longitude: Double) async throws -> PowerDonnees {
-        let cle = String(format: "%.2f;%.2f", latitude, longitude)
-        if var donnees = cache[cle] {
-            donnees.depuisCache = true
-            return donnees
+        // deja en cache ?
+        if var enCache = PowerService.cache["\(lat);\(lon)"] {
+            enCache.depuisCache = true
+            return enCache
         }
 
         // l'annee en cours n'est pas finie donc on s'arrete a l'annee d'avant
         let anneeFin = Calendar.current.component(.year, from: Date()) - 1
 
-        var composants = URLComponents(string: "https://power.larc.nasa.gov/api/temporal/monthly/point")
-        composants?.queryItems = [
+        let reponse: PowerReponse = try await client.get("api/temporal/monthly/point", query: [
             URLQueryItem(name: "parameters", value: "T2M,ALLSKY_SFC_SW_DWN"),
             URLQueryItem(name: "community", value: "RE"),
-            URLQueryItem(name: "latitude", value: String(format: "%.2f", latitude)),
-            URLQueryItem(name: "longitude", value: String(format: "%.2f", longitude)),
+            URLQueryItem(name: "latitude", value: lat),
+            URLQueryItem(name: "longitude", value: lon),
             URLQueryItem(name: "start", value: "1981"),
             URLQueryItem(name: "end", value: String(anneeFin)),
             URLQueryItem(name: "format", value: "JSON")
-        ]
-        guard let url = composants?.url else {
-            throw PowerErreur.urlInvalide
-        }
+        ])
 
-        let (data, reponse) = try await URLSession.shared.data(from: url)
-        guard let http = reponse as? HTTPURLResponse, http.statusCode == 200 else {
-            throw PowerErreur.reponseInvalide
-        }
-
-        let resultat = try JSONDecoder().decode(PowerReponse.self, from: data)
-        let donnees = PowerDonnees(parametres: resultat.properties.parameter)
-        cache[cle] = donnees
-        return donnees
+        let resultat = PowerDonnees(mesures: reponse.properties.parameter)
+        PowerService.cache["\(lat);\(lon)"] = resultat
+        return resultat
     }
 }
