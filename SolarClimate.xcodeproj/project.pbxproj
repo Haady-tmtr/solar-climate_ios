@@ -26,8 +26,16 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		5C0000000000000000000040 /* SolarClimate */ = {isa = PBXFileSystemSynchronizedRootGroup; path = SolarClimate; sourceTree = "<group>"; };
-		5C0000000000000000000041 /* SolarClimateTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = SolarClimateTests; sourceTree = "<group>"; };
+		5C0000000000000000000040 /* SolarClimate */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SolarClimate;
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000041 /* SolarClimateTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SolarClimateTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */

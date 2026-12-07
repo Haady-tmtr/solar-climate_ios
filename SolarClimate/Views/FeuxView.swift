@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// F4 – Massinissa (affichage) / Mohamed (données)
 struct FeuxView: View {
     @Environment(LieuSelectionne.self) private var lieu
 

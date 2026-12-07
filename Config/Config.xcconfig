@@ -1,8 +1,5 @@
-// Réglages partagés (versionnés dans Git).
-// La vraie clé FIRMS est dans Secrets.xcconfig, à la racine du dépôt,
-// fichier ignoré par Git : copiez Secrets.example.xcconfig puis collez votre clé.
+// la vraie cle est dans Secrets.xcconfig a la racine (fichier ignore par git)
 
 FIRMS_MAP_KEY =
 
-// « #include? » : inclus seulement s'il existe, le projet compile donc sans la clé.
 #include? "../Secrets.xcconfig"

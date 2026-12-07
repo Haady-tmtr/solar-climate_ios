@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// F1 – Massinissa
 struct RechauffementView: View {
     @Environment(LieuSelectionne.self) private var lieu
 

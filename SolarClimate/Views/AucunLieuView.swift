@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// État « aucun lieu choisi », commun aux 4 onglets.
 struct AucunLieuView: View {
     var body: some View {
         ContentUnavailableView(

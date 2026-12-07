@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// F2 – Mohamed
 struct ProductionView: View {
     @Environment(LieuSelectionne.self) private var lieu
 

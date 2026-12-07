@@ -1,9 +1,7 @@
 import Foundation
 
-/// Calculs purs (sans réseau ni interface), donc testables unitairement.
 enum Tendance {
-    /// Pente de la droite des moindres carrés : unité de y par unité de x.
-    /// Exemple : années en x, températures en y → °C par an.
+    // pente de la droite de regression (ex : degres par an)
     static func pente(x: [Double], y: [Double]) -> Double? {
         guard x.count == y.count, x.count >= 2 else { return nil }
         let n = Double(x.count)

@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// F3 – Mohamed
 struct RentabiliteView: View {
     @Environment(LieuSelectionne.self) private var lieu
 
