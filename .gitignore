@@ -60,3 +60,9 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+Secrets.xcconfig
+DerivedData/
+build/
+xcuserdata/
+.DS_Store
