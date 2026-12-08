@@ -4,7 +4,8 @@ import SwiftUI
 struct RechauffementView: View {
     @Environment(LieuSelectionne.self) private var lieu
     @State private var viewModel = RechauffementViewModel()
-    @State private var affichage = "Graphique"
+    // retenu entre deux lancements (comme l'exemple AppStorage1)
+    @AppStorage("affichageF1") private var affichage = "Graphique"
 
     var body: some View {
         NavigationStack {
