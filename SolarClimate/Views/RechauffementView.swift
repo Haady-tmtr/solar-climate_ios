@@ -11,6 +11,7 @@ struct RechauffementView: View {
             content
                 .navigationTitle("Réchauffement")
                 .toolbar {
+                    ToolbarItem(placement: .topBarLeading) { BoutonMenu() }
                     ToolbarItem(placement: .topBarTrailing) { BoutonLieu() }
                 }
         }

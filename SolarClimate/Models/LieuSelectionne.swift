@@ -10,6 +10,9 @@ final class LieuSelectionne {
     // true quand la feuille de choix du lieu est ouverte
     var montrerChoix = false
 
+    // true quand le menu (favoris, sources) est ouvert
+    var montrerMenu = false
+
     var estChoisi: Bool { latitude != nil && longitude != nil }
 
     // change quand le lieu change, sert a recharger les ecrans
@@ -20,5 +23,6 @@ final class LieuSelectionne {
         self.latitude = latitude
         self.longitude = longitude
         montrerChoix = false
+        montrerMenu = false
     }
 }

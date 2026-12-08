@@ -14,6 +14,7 @@ struct ProductionView: View {
             }
             .navigationTitle("Production")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) { BoutonMenu() }
                 ToolbarItem(placement: .topBarTrailing) { BoutonLieu() }
             }
         }

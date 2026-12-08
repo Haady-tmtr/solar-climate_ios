@@ -28,10 +28,14 @@ struct ContentView: View {
         .sheet(isPresented: $lieu.montrerChoix) {
             ChoixLieuView()
         }
+        .sheet(isPresented: $lieu.montrerMenu) {
+            MenuView()
+        }
     }
 }
 
 #Preview {
     ContentView()
         .environment(LieuSelectionne())
+        .modelContainer(for: Favori.self, inMemory: true)
 }

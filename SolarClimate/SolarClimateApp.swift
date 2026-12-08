@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 @main
 struct SolarClimateApp: App {
@@ -10,5 +11,6 @@ struct SolarClimateApp: App {
             ContentView()
                 .environment(lieu)
         }
+        .modelContainer(for: Favori.self)
     }
 }
