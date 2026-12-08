@@ -7,8 +7,18 @@ final class LieuSelectionne {
     var latitude: Double?
     var longitude: Double?
 
+    // true quand la feuille de choix du lieu est ouverte
+    var montrerChoix = false
+
     var estChoisi: Bool { latitude != nil && longitude != nil }
 
     // change quand le lieu change, sert a recharger les ecrans
     var cle: String { "\(latitude ?? 0);\(longitude ?? 0)" }
+
+    func choisir(nom: String, latitude: Double, longitude: Double) {
+        self.nom = nom
+        self.latitude = latitude
+        self.longitude = longitude
+        montrerChoix = false
+    }
 }

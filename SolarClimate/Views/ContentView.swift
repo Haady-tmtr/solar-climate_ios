@@ -5,9 +5,12 @@ enum Onglet: Hashable {
 }
 
 struct ContentView: View {
+    @Environment(LieuSelectionne.self) private var lieu
     @State private var onglet: Onglet = .rechauffement
 
     var body: some View {
+        @Bindable var lieu = lieu
+
         TabView(selection: $onglet) {
             Tab("Réchauffement", systemImage: "thermometer.medium", value: .rechauffement) {
                 RechauffementView()
@@ -21,6 +24,9 @@ struct ContentView: View {
             Tab("Feux", systemImage: "flame", value: .feux) {
                 FeuxView()
             }
+        }
+        .sheet(isPresented: $lieu.montrerChoix) {
+            ChoixLieuView()
         }
     }
 }

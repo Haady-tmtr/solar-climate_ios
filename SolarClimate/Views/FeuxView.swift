@@ -13,6 +13,9 @@ struct FeuxView: View {
                 }
             }
             .navigationTitle("Feux")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) { BoutonLieu() }
+            }
         }
     }
 }

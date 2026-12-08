@@ -10,6 +10,9 @@ struct RechauffementView: View {
         NavigationStack {
             content
                 .navigationTitle("Réchauffement")
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) { BoutonLieu() }
+                }
         }
         // se relance a chaque changement de lieu (comme .task(id:) dans le cours)
         .task(id: lieu.cle) {
@@ -99,13 +102,13 @@ struct RechauffementView: View {
     }
 
     private func phrase(_ resultat: ResultatRechauffement) -> String {
-        let nom = lieu.nom ?? "Ce lieu"
+        let nom = lieu.nom ?? "ce lieu"
         let total = resultat.total.formatted(.number.precision(.fractionLength(1)))
         let decennie = resultat.parDecennie.formatted(.number.precision(.fractionLength(2)))
         if resultat.total >= 0 {
-            return "Depuis \(resultat.premiereAnnee), \(nom) s'est réchauffé d'environ \(total) °C, soit \(decennie) °C par décennie."
+            return "Depuis \(resultat.premiereAnnee), la température à \(nom) a augmenté d'environ \(total) °C, soit \(decennie) °C par décennie."
         } else {
-            return "Depuis \(resultat.premiereAnnee), \(nom) s'est refroidi d'environ \(total) °C."
+            return "Depuis \(resultat.premiereAnnee), la température à \(nom) a baissé d'environ \(total) °C."
         }
     }
 }

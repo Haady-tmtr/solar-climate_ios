@@ -13,6 +13,9 @@ struct RentabiliteView: View {
                 }
             }
             .navigationTitle("Rentabilité")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) { BoutonLieu() }
+            }
         }
     }
 }

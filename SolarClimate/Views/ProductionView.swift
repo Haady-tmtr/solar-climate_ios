@@ -13,6 +13,9 @@ struct ProductionView: View {
                 }
             }
             .navigationTitle("Production")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) { BoutonLieu() }
+            }
         }
     }
 }
