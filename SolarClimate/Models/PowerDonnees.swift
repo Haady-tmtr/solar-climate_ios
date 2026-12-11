@@ -36,12 +36,12 @@ struct PowerProperties: Decodable {
 // ex : temperatures["198101"] = 2.1 (temperature de janvier 1981)
 struct PowerMesures: Decodable {
     let temperatures: [String: Double]
-    let ensoleillement: [String: Double]
+    //let ensoleillement: [String: Double]   commenté
 
     // nom dans notre code = nom dans le json (comme l'exemple meteo du cours)
     enum CodingKeys: String, CodingKey {
         case temperatures = "T2M"
-        case ensoleillement = "ALLSKY_SFC_SW_DWN"
+        //case ensoleillement = "ALLSKY_SFC_SW_DWN"   commenté
     }
 }
 
@@ -84,7 +84,7 @@ struct PowerDonnees {
     // Ensoleillement moyen de chaque mois sur toutes les annees (12 valeurs)
     // case 0 = janvier, case 1 = fevrier, ..., case 11 = decembre
     // ex : si janvier vaut 1.2 en 2024 et 1.0 en 2025, la case 0 vaut 1.1
-    func ensoleillementMensuel() -> [Double] {
+    /*func ensoleillementMensuel() -> [Double] {
         // une somme et un compteur pour chaque mois
         var sommes = Array(repeating: 0.0, count: 12)
         var nombres = Array(repeating: 0, count: 12)
@@ -111,4 +111,20 @@ struct PowerDonnees {
         }
         return moyennes
     }
+     
+     
+     
+     
+     
+     
+     
+     
+     Avant, on récupérait les données mensuelles de 1981 à 2025, puis on calculait la moyenne de chaque mois.
+
+     Maintenant, NASA POWER fournit directement les 12 moyennes climatologiques sur 2001–2025 avec climatology
+     
+     
+     */
+    
+    
 }
