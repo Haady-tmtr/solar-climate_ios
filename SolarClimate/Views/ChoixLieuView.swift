@@ -9,6 +9,7 @@ struct ChoixLieuView: View {
     @State private var viewModel = ChoixLieuViewModel()
     @State private var localisation = LocationManager()
     @State private var attendPosition = false
+    @State private var repereTouche: MKMapItem?
     @FocusState private var rechercheActive: Bool
 
     var body: some View {
@@ -20,9 +21,10 @@ struct ChoixLieuView: View {
 
                 // appui long sur la carte : MapReader donne les coordonnees du point touche
                 MapReader { proxy in
-                    Map(position: $vm.position) {
+                    Map(position: $vm.position, selection: $repereTouche) {
                         ForEach(viewModel.resultats, id: \.self) { item in
                             Marker(item: item)
+                                .tag(item)
                         }
                         if let latitude = lieu.latitude, let longitude = lieu.longitude {
                             Marker(lieu.nom ?? "Lieu", systemImage: "mappin",
@@ -57,6 +59,12 @@ struct ChoixLieuView: View {
                 }
             }
         }
+        // un repere touche sur la carte : on choisit ce lieu
+        .onChange(of: repereTouche) {
+            if let item = repereTouche {
+                choisir(item)
+            }
+        }
         // la position est arrivee apres un appui sur "Ma position"
         .onChange(of: localisation.lastLocation) {
             if attendPosition, let position = localisation.lastLocation {
@@ -79,14 +87,24 @@ struct ChoixLieuView: View {
                     .autocorrectionDisabled()
                     .onSubmit {
                         rechercheActive = false
-                        Task { await viewModel.rechercher() }
+                        Task {
+                            await viewModel.rechercher()
+                            // un seul resultat : on le choisit directement (comme dans le cours)
+                            if viewModel.resultats.count == 1 {
+                                choisir(viewModel.resultats[0])
+                            }
+                        }
                     }
                 if viewModel.enRecherche { ProgressView() }
             }
             .padding(12)
             .background(.regularMaterial, in: .rect(cornerRadius: 12))
 
-            if viewModel.aucunResultat {
+            if viewModel.resultats.count > 1 {
+                Label("\(viewModel.resultats.count) lieux trouvés : touchez celui que vous voulez", systemImage: "hand.tap")
+                    .font(.footnote.bold())
+                    .foregroundStyle(.blue)
+            } else if viewModel.aucunResultat {
                 Label("Aucun lieu trouvé pour « \(viewModel.texte) »", systemImage: "mappin.slash")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -102,9 +120,7 @@ struct ChoixLieuView: View {
     private var listeResultats: some View {
         List(viewModel.resultats, id: \.self) { item in
             Button {
-                lieu.choisir(nom: item.name ?? "Lieu",
-                             latitude: item.mapCoordinate.latitude,
-                             longitude: item.mapCoordinate.longitude)
+                choisir(item)
             } label: {
                 VStack(alignment: .leading) {
                     Text(item.name ?? "Lieu").font(.headline)
@@ -117,6 +133,12 @@ struct ChoixLieuView: View {
         }
         .listStyle(.plain)
         .frame(maxHeight: 220)
+    }
+
+    private func choisir(_ item: MKMapItem) {
+        lieu.choisir(nom: item.name ?? "Lieu",
+                     latitude: item.mapCoordinate.latitude,
+                     longitude: item.mapCoordinate.longitude)
     }
 
     @ViewBuilder
