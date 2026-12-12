@@ -24,4 +24,23 @@ enum Constantes {
         PointPrix(puissanceKWc: 6, prixEuros: 12_500),  // quelleenergie.fr : 12 000 a 13 000 EUR (milieu)
         PointPrix(puissanceKWc: 9, prixEuros: 17_000)   // quelleenergie.fr : 16 000 a 18 000 EUR (milieu)
     ]
+    
+    // MARK: - Tarif de rachat du surplus
+    // Source : photovoltaique.info, rubrique « Tarifs d'achat » (arrete du 1er juin 2026).
+    // Vente du surplus, installations P+Q <= 100 kWc, demandes de contrat a partir du 5 juin 2026.
+    // Plus de prime a l'investissement. Tarif indexe de 2 % par an pendant le contrat.
+    // Ce tarif est minuscule (0,011 €/kWh), cette augmentation ne change presque rien au résultat: gardes le tarif constant à 0,011 €/kWh
+    static let dateTarifRachat = "05/06/2026"
+    static let tarifRachatSurplusEuroParKWh = 0.011
+    
+    
+    // MARK: - Degradation, horizon, autoconsommation
+    // Source : photovoltaique.info, « Duree de vie des modules » (derniere modification 09/12/2024) :
+    // garanties constructeurs le plus souvent de -0,4 %/an a -0,7 %/an sur 25 a 30 ans.
+    static let degradationAnnuelleModules = 0.005      // valeur retenue, dans la fourchette de la source
+    static let horizonCalculAnnees = 25                // borne basse des durees de garantie
+
+    // Taux d'autoconsommation proposes a l'utilisateur
+    static let tauxAutoconsommationProposes = [0.30, 0.50, 0.70, 1.00]
+    static let tauxAutoconsommationParDefaut = 0.30
 }
