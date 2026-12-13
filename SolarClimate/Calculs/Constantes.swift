@@ -47,4 +47,12 @@ enum Constantes {
     // Hypothese : evolution annuelle du prix de l'electricite (le sujet laisse la valeur libre).
     // Repere : le tarif Base 6 kVA de la CRE est passe de 0,1952 a 0,2001 EUR/kWh (environ +2,5 %).
     static let hausseAnnuellePrixParDefaut = 0.02
+    
+    // MARK: - FIRMS
+    // Satellite : VIIRS NOAA-20, seul couple archive (SP) + quasi reel (NRT) continu de 2018 a
+    // aujourd'hui d'apres data_availability (SNPP : NRT arrete au 02/11/2026).
+    static let sourceFIRMSArchive = "VIIRS_NOAA20_SP"
+    static let sourceFIRMSTempsReel = "VIIRS_NOAA20_NRT"
+    // Requetes simultanees au plus (quota FIRMS : 5 000 transactions par tranche de 10 minutes)
+    static let requetesFIRMSSimultanees = 4
 }
