@@ -8,6 +8,7 @@ struct CarteFeux: View {
     let latitude: Double
     let longitude: Double
     let rayonKm: Double
+    var hauteur = 300.0
 
     var body: some View {
         let centre = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
@@ -25,7 +26,7 @@ struct CarteFeux: View {
                     .foregroundStyle(.red.opacity(0.6))
             }
         }
-        .frame(height: 300)
+        .frame(height: hauteur)
         .clipShape(.rect(cornerRadius: 12))
     }
 }

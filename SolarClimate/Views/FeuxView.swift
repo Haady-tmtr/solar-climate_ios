@@ -4,6 +4,8 @@ import SwiftUI
 struct FeuxView: View {
     @Environment(LieuSelectionne.self) private var lieu
     @State private var viewModel = FeuxViewModel()
+    // .regular sur iPad (ecran large), .compact sur iPhone
+    @Environment(\.horizontalSizeClass) private var tailleEcran
 
     var body: some View {
         NavigationStack {
@@ -104,7 +106,8 @@ struct FeuxView: View {
                 if let latitude = lieu.latitude, let longitude = lieu.longitude {
                     CarteFeux(detections: resultat.detectionsAffichees,
                               latitude: latitude, longitude: longitude,
-                              rayonKm: viewModel.rayonKm)
+                              rayonKm: viewModel.rayonKm,
+                              hauteur: tailleEcran == .regular ? 550 : 300)
                 }
                 if resultat.detections.count > resultat.detectionsAffichees.count {
                     Text("Seules les \(resultat.detectionsAffichees.count) détections les plus fortes sont affichées.")

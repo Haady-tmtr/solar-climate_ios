@@ -4,6 +4,8 @@ import SwiftUI
 struct RechauffementView: View {
     @Environment(LieuSelectionne.self) private var lieu
     @State private var viewModel = RechauffementViewModel()
+    // .regular sur iPad (ecran large), .compact sur iPhone
+    @Environment(\.horizontalSizeClass) private var tailleEcran
     // retenu entre deux lancements (comme l'exemple AppStorage1)
     @AppStorage("affichageF1") private var affichage = "Graphique"
 
@@ -62,18 +64,29 @@ struct RechauffementView: View {
                     .padding()
                     .background(.background, in: .rect(cornerRadius: 16))
 
-                Picker("Affichage", selection: $affichage) {
-                    Text("Graphique").tag("Graphique")
-                    Text("Cartes").tag("Cartes")
-                }
-                .pickerStyle(.segmented)
-
-                if affichage == "Graphique" {
-                    ChartCard(title: "Température moyenne par année") {
-                        GraphiqueTemperatures(annees: resultat.annees, moyenne: resultat.moyenne)
+                if tailleEcran == .regular {
+                    // iPad : le graphique et les cartes cote a cote
+                    HStack(alignment: .top, spacing: 16) {
+                        ChartCard(title: "Température moyenne par année") {
+                            GraphiqueTemperatures(annees: resultat.annees, moyenne: resultat.moyenne)
+                        }
+                        CartesTemperatures(annees: resultat.annees, moyenne: resultat.moyenne)
                     }
                 } else {
-                    CartesTemperatures(annees: resultat.annees, moyenne: resultat.moyenne)
+                    // iPhone : un bouton pour passer de l'un a l'autre
+                    Picker("Affichage", selection: $affichage) {
+                        Text("Graphique").tag("Graphique")
+                        Text("Cartes").tag("Cartes")
+                    }
+                    .pickerStyle(.segmented)
+
+                    if affichage == "Graphique" {
+                        ChartCard(title: "Température moyenne par année") {
+                            GraphiqueTemperatures(annees: resultat.annees, moyenne: resultat.moyenne)
+                        }
+                    } else {
+                        CartesTemperatures(annees: resultat.annees, moyenne: resultat.moyenne)
+                    }
                 }
 
                 if viewModel.depuisCache {
