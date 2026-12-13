@@ -32,7 +32,7 @@ struct APIClient {
     var decoder = JSONDecoder()
 
     // envoie une requete GET et decode la reponse dans le type attendu
-    func get<T: Decodable>(_ path: String,
+    /*func get<T: Decodable>(_ path: String,
                            query: [URLQueryItem] = []) async throws -> T {
         var components = URLComponents(url: baseURL.appending(path: path),
                                        resolvingAgainstBaseURL: false)
@@ -57,5 +57,45 @@ struct APIClient {
         } catch {
             throw NetworkError.decoding(error)
         }
+    }*/
+    
+    // telecharge la reponse brute (verifie le code HTTP)
+    func getData(_ path: String,
+                 query: [URLQueryItem] = []) async throws -> Data {
+        var components = URLComponents(url: baseURL.appending(path: path),
+                                       resolvingAgainstBaseURL: false)
+        if !query.isEmpty { components?.queryItems = query }
+        guard let url = components?.url else { throw NetworkError.invalidURL }
+
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await session.data(from: url)
+        } catch let error as URLError {
+            throw NetworkError.transport(error)
+        }
+
+        guard let http = response as? HTTPURLResponse else { throw NetworkError.badStatus(0) }
+        guard (200..<300).contains(http.statusCode) else {
+            throw NetworkError.badStatus(http.statusCode)
+        }
+        return data
+    }
+
+    // envoie une requete GET et decode la reponse JSON dans le type attendu
+    func get<T: Decodable>(_ path: String,
+                           query: [URLQueryItem] = []) async throws -> T {
+        let data = try await getData(path, query: query)
+        do {
+            return try decoder.decode(T.self, from: data)
+        } catch {
+            throw NetworkError.decoding(error)
+        }
+    }
+
+    // pour les reponses qui ne sont pas du JSON (le CSV de FIRMS)
+    func getTexte(_ path: String,
+                  query: [URLQueryItem] = []) async throws -> String {
+        String(decoding: try await getData(path, query: query), as: UTF8.self)
     }
 }
