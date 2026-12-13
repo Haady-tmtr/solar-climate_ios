@@ -6,11 +6,14 @@ import Foundation
 nonisolated final class FauxReseau: URLProtocol {
     nonisolated(unsafe) static var codeHTTP = 200
     nonisolated(unsafe) static var reponse = Data()
+    // adresse de la derniere requete recue (pour verifier l'url construite)
+    nonisolated(unsafe) static var derniereURL: URL?
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
 
     override func startLoading() {
+        FauxReseau.derniereURL = request.url
         let http = HTTPURLResponse(url: request.url!, statusCode: FauxReseau.codeHTTP,
                                    httpVersion: nil, headerFields: nil)!
         client?.urlProtocol(self, didReceive: http, cacheStoragePolicy: .notAllowed)

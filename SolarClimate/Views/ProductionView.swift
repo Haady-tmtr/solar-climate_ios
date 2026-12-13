@@ -4,8 +4,7 @@ import Charts
 
 struct ProductionView: View {
     @Environment(LieuSelectionne.self) private var lieu
-
-    //@State private var viewModel = ProductionViewModel()
+    // partage avec l'onglet Rentabilite (F3 utilise la production de F2)
     @Environment(ProductionViewModel.self) private var viewModel
 
     @State private var modeSurface = false
@@ -183,7 +182,7 @@ struct ProductionView: View {
 
                 Chart(resultat.mensuelles) { mois in
                     BarMark(
-                        x: .value("Mois", String(mois.mois.prefix(3))),
+                        x: .value("Mois", abreger(mois.mois)),
                         y: .value("Production", mois.energie)
                     )
                     .foregroundStyle(.orange.gradient)
@@ -206,6 +205,18 @@ struct ProductionView: View {
                     .foregroundStyle(.secondary)
             }
         }
+    }
+
+    // nom court d'un mois pour l'axe du graphique
+    // (juin et juillet commencent tous les deux par "Jui", il faut les distinguer)
+    private func abreger(_ mois: String) -> String {
+        if mois == "Juillet" {
+            return "Juil"
+        }
+        if mois.count <= 4 {
+            return mois
+        }
+        return String(mois.prefix(3))
     }
 }
 

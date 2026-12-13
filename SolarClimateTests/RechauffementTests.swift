@@ -52,6 +52,22 @@ struct RechauffementTests {
         }
     }
 
+    // sur iOS 18, un chemin qui finit par "/" donnait ".../data//" (erreur 404 pour la CRE)
+    @Test func adresseSansDoubleSlash() async throws {
+        FauxReseau.codeHTTP = 200
+        FauxReseau.reponse = Data("{}".utf8)
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [FauxReseau.self]
+        let client = APIClient(baseURL: URL(string: "https://exemple.fr")!,
+                               session: URLSession(configuration: configuration))
+
+        _ = try await client.getTexte("api/resources/abc/data/")
+        #expect(FauxReseau.derniereURL?.absoluteString == "https://exemple.fr/api/resources/abc/data/")
+
+        _ = try await client.getTexte("api/temporal/monthly/point")
+        #expect(FauxReseau.derniereURL?.absoluteString == "https://exemple.fr/api/temporal/monthly/point")
+    }
+
     @Test func moyenneDesAnnees() {
         let valeurs = [ValeurAnnuelle(annee: 2000, valeur: 10),
                        ValeurAnnuelle(annee: 2001, valeur: 12)]

@@ -1,6 +1,7 @@
 import Foundation
 
 // Repris du cours (chapitre 10.3) : les erreurs reseau et le client d'API
+// getData et getTexte ont ete ajoutes pour lire le CSV de FIRMS
 
 enum NetworkError: LocalizedError {
     case invalidURL
@@ -31,38 +32,19 @@ struct APIClient {
     var session: URLSession = .shared
     var decoder = JSONDecoder()
 
-    // envoie une requete GET et decode la reponse dans le type attendu
-    /*func get<T: Decodable>(_ path: String,
-                           query: [URLQueryItem] = []) async throws -> T {
-        var components = URLComponents(url: baseURL.appending(path: path),
-                                       resolvingAgainstBaseURL: false)
-        if !query.isEmpty { components?.queryItems = query }
-        guard let url = components?.url else { throw NetworkError.invalidURL }
-
-        let data: Data
-        let response: URLResponse
-        do {
-            (data, response) = try await session.data(from: url)
-        } catch let error as URLError {
-            throw NetworkError.transport(error)
-        }
-
-        guard let http = response as? HTTPURLResponse else { throw NetworkError.badStatus(0) }
-        guard (200..<300).contains(http.statusCode) else {
-            throw NetworkError.badStatus(http.statusCode)
-        }
-
-        do {
-            return try decoder.decode(T.self, from: data)
-        } catch {
-            throw NetworkError.decoding(error)
-        }
-    }*/
-    
     // telecharge la reponse brute (verifie le code HTTP)
     func getData(_ path: String,
                  query: [URLQueryItem] = []) async throws -> Data {
-        var components = URLComponents(url: baseURL.appending(path: path),
+        // sur iOS 18, appending(path:) ajoute un "/" en trop quand le chemin finit par "/"
+        // (ex : ".../data//" et le serveur repond 404). On enleve donc le "/" final
+        // et on dit nous-memes si l'adresse finit par un dossier.
+        var chemin = path
+        var finitParUnDossier = URL.DirectoryHint.notDirectory
+        if chemin.hasSuffix("/") {
+            chemin.removeLast()
+            finitParUnDossier = .isDirectory
+        }
+        var components = URLComponents(url: baseURL.appending(path: chemin, directoryHint: finitParUnDossier),
                                        resolvingAgainstBaseURL: false)
         if !query.isEmpty { components?.queryItems = query }
         guard let url = components?.url else { throw NetworkError.invalidURL }

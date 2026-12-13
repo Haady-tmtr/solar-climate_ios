@@ -26,6 +26,13 @@ struct RentabiliteView: View {
                 ToolbarItem(placement: .topBarTrailing) { BoutonLieu() }
             }
         }
+        // F3 a besoin de la production de F2 : on la charge pour le lieu actuel,
+        // meme si l'utilisateur n'est pas passe par l'onglet Production
+        .task(id: lieu.cle) {
+            if let latitude = lieu.latitude, let longitude = lieu.longitude {
+                await productionVM.load(latitude: latitude, longitude: longitude)
+            }
+        }
     }
 
     private var contenu: some View {
@@ -39,8 +46,6 @@ struct RentabiliteView: View {
         .onChange(of: production, initial: true) { _, nouvelle in
             viewModel.definirProduction(nouvelle)
         }
-        
-        
     }
 }
 
@@ -107,9 +112,10 @@ private struct ResultatSection: View {
     var body: some View {
         Section {
             if vm.production == nil {
-                Label("Calculez d'abord la production dans l'onglet Production.",
-                      systemImage: "sun.max")
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 12) {
+                    ProgressView()
+                    Text("Calcul de la production du lieu…")
+                }
             } else {
                 switch vm.tarifState {
                 case .idle, .loading:

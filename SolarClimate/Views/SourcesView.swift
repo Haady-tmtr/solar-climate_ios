@@ -5,7 +5,7 @@ struct SourcesView: View {
     var body: some View {
         List {
             Section("Climat et ensoleillement (F1, F2)") {
-                Text("NASA POWER : température à 2 m (T2M) et ensoleillement (ALLSKY_SFC_SW_DWN), données mensuelles depuis 1981.")
+                Text("NASA POWER : température à 2 m (T2M), moyennes annuelles depuis 1981 (F1), et ensoleillement (ALLSKY_SFC_SW_DWN), moyennes mensuelles 2001-2025 (F2).")
                 Link("power.larc.nasa.gov", destination: URL(string: "https://power.larc.nasa.gov")!)
             }
             Section("Prix de l'électricité (F3)") {
