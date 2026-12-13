@@ -28,6 +28,7 @@ struct ResultatProduction {
     let mensuelles: [ProductionMensuelle]
     let annuelle: Double
     let irradiationAnnuelle: Double
+    let puissanceCrete: Double    // kWc, utile pour le prix de l'installation (F3)
 }
 
 // ViewModel de F2.
@@ -95,6 +96,8 @@ final class ProductionViewModel {
         guard let ensoleillement else { return }
 
         let coefficient: Double
+        let puissanceCrete: Double
+
 
         switch configuration {
         case .surface(let surface): // Cas 1 — L'utilisateur renseigne la surface (On utilise le rendement du module fixé à 20 %) : coeff = Surf * 0,20 * 0,80
@@ -103,6 +106,7 @@ final class ProductionViewModel {
                 return
             }
             coefficient = surface * rendement * performanceRatio
+            puissanceCrete = surface * rendement
 
         case .puissanceCrete(let puissance): // Cas 2 — L'utilisateur renseigne la puissance crête (kWc): coeff = Pc $ 0,80
             guard puissance > 0, puissance.isFinite else {
@@ -110,6 +114,7 @@ final class ProductionViewModel {
                 return
             }
             coefficient = puissance * performanceRatio
+            puissanceCrete = puissance
         }
 
         let productions = zip(
@@ -132,7 +137,8 @@ final class ProductionViewModel {
             ResultatProduction(
                 mensuelles: productions,
                 annuelle: annuelle,
-                irradiationAnnuelle: ensoleillement.moyenneAnnuelle * 365
+                irradiationAnnuelle: ensoleillement.moyenneAnnuelle * 365,
+                puissanceCrete: puissanceCrete
             )
         )
     }

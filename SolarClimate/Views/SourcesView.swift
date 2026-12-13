@@ -11,6 +11,16 @@ struct SourcesView: View {
             Section("Prix de l'électricité (F3)") {
                 Text("CRE : tarifs réglementés de vente de l'électricité.")
                 Link("cre.fr", destination: URL(string: "https://www.cre.fr")!)
+                
+                Link("Data Gouv", destination: URL(string:"https://www.data.gouv.fr/datasets/historique-des-tarifs-reglementes-de-vente-delectricite-pour-les-consommateurs-residentiels?resource_id=c13d05e5-9e55-4d03-bf7e-042a2ade7e49")!)
+                
+                Link("Dégradation des panneaux & Durée de vie", destination: URL(string:"https://www.photovoltaique.info/fr/realiser-une-installation/choix-du-materiel/caracteristiques-des-panneaux-photovoltaiques/performance-des-modules-photovoltaiques/duree-de-vie-des-modules/ ")!)
+                
+                Link("Référence d'autoconsommation", destination: URL(string:"https://evaluer-mon-devis.photovoltaique.info/?trk=public_post_comment-text")!)
+                
+                Link("Grille d'interpolation", destination: URL(string:"https://www.quelleenergie.fr/economies-energie/panneaux-solaires-photovoltaiques/prix-economies")!)
+                
+                
             }
             Section("Feux (F4)") {
                 Text("NASA FIRMS : feux détectés par satellite.")

@@ -41,4 +41,12 @@ struct PrixInstallationTests {
     @Test func listeVideRenvoieNil() {
         #expect(PrixInstallation.estimer(puissanceKWc: 5, points: []) == nil)
     }
+    
+    @Test func detecteLesPuissancesHorsPlage() {
+        #expect(PrixInstallation.estHorsPlage(puissanceKWc: 2))
+        #expect(!PrixInstallation.estHorsPlage(puissanceKWc: 3))
+        #expect(!PrixInstallation.estHorsPlage(puissanceKWc: 9))
+        #expect(PrixInstallation.estHorsPlage(puissanceKWc: 12))
+        #expect(!PrixInstallation.estHorsPlage(puissanceKWc: 5, points: []))
+    }
 }

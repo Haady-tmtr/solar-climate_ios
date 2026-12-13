@@ -34,4 +34,12 @@ enum PrixInstallation {
         }
         return nil
     }
+    
+    /// Vrai si la puissance sort de la plage couverte par les points de reference.
+    static func estHorsPlage(puissanceKWc: Double,
+                             points: [Constantes.PointPrix] = Constantes.prixInstallation) -> Bool {
+        let puissances = points.map(\.puissanceKWc)
+        guard let minimum = puissances.min(), let maximum = puissances.max() else { return false }
+        return puissanceKWc < minimum || puissanceKWc > maximum
+    }
 }

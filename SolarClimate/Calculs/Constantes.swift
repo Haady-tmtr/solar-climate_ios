@@ -43,4 +43,8 @@ enum Constantes {
     // Taux d'autoconsommation proposes a l'utilisateur
     static let tauxAutoconsommationProposes = [0.30, 0.50, 0.70, 1.00]
     static let tauxAutoconsommationParDefaut = 0.30
+    
+    // Hypothese : evolution annuelle du prix de l'electricite (le sujet laisse la valeur libre).
+    // Repere : le tarif Base 6 kVA de la CRE est passe de 0,1952 a 0,2001 EUR/kWh (environ +2,5 %).
+    static let hausseAnnuellePrixParDefaut = 0.02
 }

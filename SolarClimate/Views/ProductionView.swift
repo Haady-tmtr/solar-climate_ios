@@ -5,13 +5,15 @@ import Charts
 struct ProductionView: View {
     @Environment(LieuSelectionne.self) private var lieu
 
-    @State private var viewModel = ProductionViewModel()
+    //@State private var viewModel = ProductionViewModel()
+    @Environment(ProductionViewModel.self) private var viewModel
 
     @State private var modeSurface = false
     @State private var surface = 15.0
     @State private var puissance = 3.0
 
     var body: some View {
+        @Bindable var viewModel = viewModel
         NavigationStack {
             Group {
                 if lieu.estChoisi {
@@ -210,5 +212,6 @@ struct ProductionView: View {
 #Preview {
     ProductionView()
         .environment(LieuSelectionne())
+        .environment(ProductionViewModel())
 }
 
