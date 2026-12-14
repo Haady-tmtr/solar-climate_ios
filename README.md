@@ -12,13 +12,24 @@ Application SwiftUI qui, pour n'importe quel lieu, répond à quatre questions :
 
 ## Installation
 
-1. Cloner le dépôt puis ouvrir `SolarClimate.xcodeproj` (Xcode 16 ou plus, iOS 18 minimum, iPhone et iPad).
+1. Cloner le dépôt puis ouvrir `SolarClimate.xcodeproj` (Xcode 27, iOS 18 minimum, iPhone et iPad).
 2. Copier `Secrets.example.xcconfig` en `Secrets.xcconfig` (même dossier) et y mettre sa clé NASA FIRMS :
    `FIRMS_MAP_KEY = votre_cle`. Ce fichier est ignoré par Git : la clé n'est jamais dans le dépôt.
    Elle passe ensuite par `Config/Config.xcconfig`, puis `Config/Info.plist`, et elle est lue par `Services/Secrets.swift`.
 3. Lancer l'app (Cmd + R) ou les tests (Cmd + U).
 
 Dans le simulateur, la position GPS se règle avec Features > Location > Custom Location.
+
+## Bibliothèques
+
+Uniquement des frameworks d'Apple, aucune bibliothèque externe :
+
+- SwiftUI : interface
+- Swift Charts : graphiques (F1, F2, F3)
+- MapKit : cartes et recherche de lieux
+- Core Location : position de l'appareil
+- SwiftData : favoris
+- Swift Testing : tests unitaires
 
 ## Organisation du code (MVVM)
 
