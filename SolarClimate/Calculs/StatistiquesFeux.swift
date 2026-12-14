@@ -7,12 +7,8 @@
 
 import Foundation
 
-/// Resume d'une liste de detections.
-/// - Les jours sont des jours UTC (FIRMS date ses detections en UTC).
-/// - Egalites departagees par la date (le plus ancien gagne), donc le resultat
-///   ne depend pas de l'ordre de la liste.
+// nombre, jour le plus actif et feu le plus fort (jours en UTC)
 func resumerFeux(_ detections: [Detection]) -> ResumeFeux {
-    // nombre de detections par jour UTC
     var parJour: [Date: Int] = [:]
     for detection in detections {
         parJour[calendrierUTC.startOfDay(for: detection.date), default: 0] += 1

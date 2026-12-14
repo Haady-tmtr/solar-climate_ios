@@ -4,7 +4,7 @@ import Charts
 
 struct ProductionView: View {
     @Environment(LieuSelectionne.self) private var lieu
-    // partage avec l'onglet Rentabilite (F3 utilise la production de F2)
+    // partage avec F3
     @Environment(ProductionViewModel.self) private var viewModel
 
     @State private var modeSurface = false
@@ -189,7 +189,7 @@ struct ProductionView: View {
                 }
                 .frame(height: 220)
 
-                Text("Estimations basées sur la climatologie NASA POWER (2001–2025).")
+                Text("Estimations basées sur la climatologie NASA POWER (2001-2025).")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -207,8 +207,7 @@ struct ProductionView: View {
         }
     }
 
-    // nom court d'un mois pour l'axe du graphique
-    // (juin et juillet commencent tous les deux par "Jui", il faut les distinguer)
+    // "Juin" et "Juillet" donneraient tous les deux "Jui"
     private func abreger(_ mois: String) -> String {
         if mois == "Juillet" {
             return "Juil"

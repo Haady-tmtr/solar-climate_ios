@@ -1,6 +1,5 @@
 import SwiftUI
 
-// Les sources des donnees utilisees par l'application
 struct SourcesView: View {
     var body: some View {
         List {
@@ -19,8 +18,7 @@ struct SourcesView: View {
                 Link("Référence d'autoconsommation", destination: URL(string:"https://evaluer-mon-devis.photovoltaique.info/?trk=public_post_comment-text")!)
                 
                 Link("Grille d'interpolation", destination: URL(string:"https://www.quelleenergie.fr/economies-energie/panneaux-solaires-photovoltaiques/prix-economies")!)
-                
-                
+
             }
             Section("Feux (F4)") {
                 Text("NASA FIRMS : feux détectés par satellite.")

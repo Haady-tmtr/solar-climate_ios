@@ -1,8 +1,7 @@
 import SwiftUI
 import MapKit
 
-// ViewModel de l'ecran de choix du lieu
-// (meme principe que PlaceSearchViewModel dans le cours chapitre 11.4.2)
+// ViewModel du choix du lieu
 @MainActor
 @Observable
 final class ChoixLieuViewModel {
@@ -25,12 +24,11 @@ final class ChoixLieuViewModel {
         enRecherche = false
         aucunResultat = resultats.isEmpty
 
-        // on cadre la carte sur tous les resultats
+        // cadre la carte sur les resultats
         withAnimation { position = .automatic }
     }
 
-    // nom affiche pour un point choisi sur la carte ou par le gps
-    // ex : "ce point (47,90 ; 1,90)"
+    // nom d'un point touche sur la carte
     func nomPoint(_ coordonnee: CLLocationCoordinate2D) -> String {
         let lat = coordonnee.latitude.formatted(.number.precision(.fractionLength(2)))
         let lon = coordonnee.longitude.formatted(.number.precision(.fractionLength(2)))

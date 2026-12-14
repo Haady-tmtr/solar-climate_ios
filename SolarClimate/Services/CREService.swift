@@ -15,11 +15,11 @@ enum CREErreur: LocalizedError {
     }
 }
 
-// Recupere le tarif reglemente de l'electricite (CRE) via l'API tabulaire de data.gouv.fr
+// tarif de l'electricite (CRE) via data.gouv.fr
 struct CREService {
     var client = APIClient(baseURL: URL(string: "https://tabular-api.data.gouv.fr")!)
 
-    // ressource "tarifs reglementes, option Base" du jeu de donnees de la CRE
+    // fichier "option Base" de la CRE
     static let idRessource = "c13d05e5-9e55-4d03-bf7e-042a2ade7e49"
 
     func tarifEnVigueur(puissance: Int = 6) async throws -> TarifCRE {

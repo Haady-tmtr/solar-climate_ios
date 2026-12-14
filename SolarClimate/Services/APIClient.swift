@@ -1,7 +1,6 @@
 import Foundation
 
-// Repris du cours (chapitre 10.3) : les erreurs reseau et le client d'API
-// getData et getTexte ont ete ajoutes pour lire le CSV de FIRMS
+// client d'API commun a tous les services
 
 enum NetworkError: LocalizedError {
     case invalidURL
@@ -21,7 +20,7 @@ enum NetworkError: LocalizedError {
         }
     }
 
-    // vrai si la requete a ete annulee (vue fermee, nouvelle recherche...)
+    // requete annulee
     var isCancellation: Bool {
         if case .transport(let error) = self { error.code == .cancelled } else { false }
     }
@@ -32,12 +31,9 @@ struct APIClient {
     var session: URLSession = .shared
     var decoder = JSONDecoder()
 
-    // telecharge la reponse brute (verifie le code HTTP)
     func getData(_ path: String,
                  query: [URLQueryItem] = []) async throws -> Data {
-        // sur iOS 18, appending(path:) ajoute un "/" en trop quand le chemin finit par "/"
-        // (ex : ".../data//" et le serveur repond 404). On enleve donc le "/" final
-        // et on dit nous-memes si l'adresse finit par un dossier.
+        // sur iOS 18, un "/" final donnait "//" dans l'adresse (erreur 404)
         var chemin = path
         var finitParUnDossier = URL.DirectoryHint.notDirectory
         if chemin.hasSuffix("/") {
@@ -64,7 +60,6 @@ struct APIClient {
         return data
     }
 
-    // envoie une requete GET et decode la reponse JSON dans le type attendu
     func get<T: Decodable>(_ path: String,
                            query: [URLQueryItem] = []) async throws -> T {
         let data = try await getData(path, query: query)
@@ -75,7 +70,7 @@ struct APIClient {
         }
     }
 
-    // pour les reponses qui ne sont pas du JSON (le CSV de FIRMS)
+    // pour le CSV de FIRMS
     func getTexte(_ path: String,
                   query: [URLQueryItem] = []) async throws -> String {
         String(decoding: try await getData(path, query: query), as: UTF8.self)

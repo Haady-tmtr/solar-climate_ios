@@ -1,8 +1,7 @@
 import Foundation
 import SwiftData
 
-// Un lieu enregistre en favori, garde entre deux lancements de l'app
-// (meme principe que Book dans l'exemple Librairie)
+// lieu favori enregistre avec SwiftData
 @Model
 final class Favori {
     var nom: String

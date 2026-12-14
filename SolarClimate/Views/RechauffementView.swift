@@ -4,9 +4,9 @@ import SwiftUI
 struct RechauffementView: View {
     @Environment(LieuSelectionne.self) private var lieu
     @State private var viewModel = RechauffementViewModel()
-    // .regular sur iPad (ecran large), .compact sur iPhone
+    // .regular = iPad
     @Environment(\.horizontalSizeClass) private var tailleEcran
-    // retenu entre deux lancements (comme l'exemple AppStorage1)
+    // retenu entre deux lancements
     @AppStorage("affichageF1") private var affichage = "Graphique"
 
     var body: some View {
@@ -18,7 +18,7 @@ struct RechauffementView: View {
                     ToolbarItem(placement: .topBarTrailing) { BoutonLieu() }
                 }
         }
-        // se relance a chaque changement de lieu (comme .task(id:) dans le cours)
+        // se relance quand le lieu change
         .task(id: lieu.cle) {
             await charger()
         }
@@ -30,7 +30,6 @@ struct RechauffementView: View {
         }
     }
 
-    // les differents etats de l'ecran (comme PostsListView dans le cours)
     @ViewBuilder
     private var content: some View {
         if !lieu.estChoisi {
@@ -38,7 +37,7 @@ struct RechauffementView: View {
         } else {
             switch viewModel.state {
             case .idle, .loading:
-                ProgressView("Chargement…")
+                ProgressView("Chargement...")
             case .failed(let message):
                 ContentUnavailableView {
                     Label("Impossible de charger", systemImage: "wifi.exclamationmark")
@@ -58,14 +57,13 @@ struct RechauffementView: View {
             VStack(spacing: 16) {
                 kpis(resultat)
 
-                // la reponse a la question en une phrase
                 Text(phrase(resultat))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding()
                     .background(.background, in: .rect(cornerRadius: 16))
 
                 if tailleEcran == .regular {
-                    // iPad : le graphique et les cartes cote a cote
+                    // iPad : cote a cote
                     HStack(alignment: .top, spacing: 16) {
                         ChartCard(title: "Température moyenne par année") {
                             GraphiqueTemperatures(annees: resultat.annees, moyenne: resultat.moyenne)
@@ -73,7 +71,6 @@ struct RechauffementView: View {
                         CartesTemperatures(annees: resultat.annees, moyenne: resultat.moyenne)
                     }
                 } else {
-                    // iPhone : un bouton pour passer de l'un a l'autre
                     Picker("Affichage", selection: $affichage) {
                         Text("Graphique").tag("Graphique")
                         Text("Cartes").tag("Cartes")

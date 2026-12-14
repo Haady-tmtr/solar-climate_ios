@@ -25,7 +25,6 @@ enum ErreurFIRMS: LocalizedError {
     }
 }
 
-// Recupère les detections de feux de NASA FIRMS autour d'un lieu.
 struct FIRMSService {
     var client = APIClient(baseURL: URL(string: "https://firms.modaps.eosdis.nasa.gov")!)
     var cle: String? = Secrets.firmsMapKey
@@ -38,7 +37,7 @@ struct FIRMSService {
         }
         guard let fenetres = decouperPeriode(du: debut, au: fin) else { throw ErreurFIRMS.periodeInvalide }
 
-        // 1 requete : quelles dates sont disponibles pour chaque source ?
+        // dates disponibles pour chaque source
         let disponibilites: [String: PlageSource]
         do {
             disponibilites = try lireDisponibilites(
@@ -59,8 +58,7 @@ struct FIRMSService {
 
         let zone = rectangle.pourFIRMS
 
-        // Fenêtre glissante : au plus `requetesFIRMSSimultanees` requêtes en vol.
-        // Dès qu'une se termine, la suivante part. Si une échoue, les autres sont annulées.
+        // 4 requetes en meme temps au plus
         let toutes: [Detection] = try await withThrowingTaskGroup(of: [Detection].self) { groupe in
             var prochaine = 0
             var resultat: [Detection] = []
@@ -81,7 +79,7 @@ struct FIRMSService {
             return resultat
         }
 
-        // les requetes arrivent dans un ordre quelconque : on trie pour un resultat stable
+        // on trie par date
         return toutes.sorted { $0.date < $1.date }
     }
 

@@ -8,15 +8,15 @@
 import Foundation
 
 struct AnneeRentabilite: Identifiable, Equatable {
-    let annee: Int               // 1, 2, 3...
-    let gainEuros: Double        // gain de cette annee
-    let gainCumuleEuros: Double  // somme des gains jusqu'a la fin de cette annee
+    let annee: Int
+    let gainEuros: Double
+    let gainCumuleEuros: Double // somme des gains depuis l'annee 1
     var id: Int { annee }
 }
 
 struct ResultatRentabilite: Equatable {
     let projection: [AnneeRentabilite]
-    /// nil = pas amorti sur l'horizon
+    // nil = pas amorti
     let tempsDeRetourAnnees: Double?
 
     var gainPremiereAnnee: Double { projection.first?.gainEuros ?? 0 }

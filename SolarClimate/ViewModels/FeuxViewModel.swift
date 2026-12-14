@@ -1,12 +1,12 @@
 import Foundation
 import Observation
 
-// Ce qu'affiche l'ecran F4 apres le chargement
+// resultat affiche par F4
 struct ResultatFeux {
     let detections: [Detection]
     let resume: ResumeFeux
 
-    // au plus 1000 points sur la carte (les plus forts), sinon elle devient trop lente
+    // au plus 1000 points sur la carte (les plus forts)
     var detectionsAffichees: [Detection] {
         if detections.count <= 1000 {
             return detections
@@ -16,13 +16,12 @@ struct ResultatFeux {
     }
 }
 
-// ViewModel de F4 (meme principe que PostsViewModel dans le cours)
+// ViewModel de F4
 @MainActor
 @Observable
 final class FeuxViewModel {
     private(set) var state: LoadState<ResultatFeux> = .idle
 
-    // les choix de l'utilisateur
     var rayonKm = 25.0
     var debut: Date
     var fin: Date
@@ -32,7 +31,7 @@ final class FeuxViewModel {
     init(service: FIRMSService = FIRMSService()) {
         self.service = service
 
-        // par defaut : l'ete dernier (1er juillet au 31 aout)
+        // par defaut : l'ete dernier
         let maintenant = Date()
         var annee = Calendar.current.component(.year, from: maintenant)
         let mois = Calendar.current.component(.month, from: maintenant)
@@ -50,9 +49,8 @@ final class FeuxViewModel {
                                                           rayonKm: rayonKm, du: debut, au: fin)
             state = .loaded(ResultatFeux(detections: detections, resume: resumerFeux(detections)))
         } catch let error as NetworkError where error.isCancellation {
-            // requete annulee (on a change de lieu) : ce n'est pas une erreur
+            // requete annulee (changement de lieu)
         } catch is CancellationError {
-            // pareil
         } catch {
             state = .failed(error.localizedDescription)
         }

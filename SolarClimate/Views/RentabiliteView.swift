@@ -5,7 +5,6 @@ struct RentabiliteView: View {
     @Environment(ProductionViewModel.self) private var productionVM
     @Environment(RentabiliteViewModel.self) private var viewModel
 
-    // la production calculee dans F2, si elle existe
     private var production: RentabiliteViewModel.ProductionEntree? {
         guard case .loaded(let resultat) = productionVM.state else { return nil }
         return .init(annuelleKWh: resultat.annuelle, puissanceKWc: resultat.puissanceCrete)
@@ -26,8 +25,7 @@ struct RentabiliteView: View {
                 ToolbarItem(placement: .topBarTrailing) { BoutonLieu() }
             }
         }
-        // F3 a besoin de la production de F2 : on la charge pour le lieu actuel,
-        // meme si l'utilisateur n'est pas passe par l'onglet Production
+        // F3 a besoin de la production de F2 pour ce lieu
         .task(id: lieu.cle) {
             if let latitude = lieu.latitude, let longitude = lieu.longitude {
                 await productionVM.load(latitude: latitude, longitude: longitude)
@@ -42,14 +40,14 @@ struct RentabiliteView: View {
             GraphiqueSection(vm: viewModel)
         }
         .task { await viewModel.chargerTarif() }
-        // le branchement F2 -> F3 : a l'ouverture, puis a chaque changement
+        // F2 -> F3
         .onChange(of: production, initial: true) { _, nouvelle in
             viewModel.definirProduction(nouvelle)
         }
     }
 }
 
-// MARK: - Hypotheses modifiables
+// Hypotheses modifiables
 
 private struct HypothesesSection: View {
     @Bindable var vm: RentabiliteViewModel
@@ -77,7 +75,6 @@ private struct HypothesesSection: View {
                     .font(.footnote)
                     .foregroundStyle(.orange)
             }
-            
 
             if vm.coutDevis != nil {
                 Button("Revenir au prix de référence") { vm.coutDevis = nil }
@@ -104,7 +101,7 @@ private struct HypothesesSection: View {
     }
 }
 
-// MARK: - Resultat
+// Resultat
 
 private struct ResultatSection: View {
     let vm: RentabiliteViewModel
@@ -114,14 +111,14 @@ private struct ResultatSection: View {
             if vm.production == nil {
                 HStack(spacing: 12) {
                     ProgressView()
-                    Text("Calcul de la production du lieu…")
+                    Text("Calcul de la production du lieu...")
                 }
             } else {
                 switch vm.tarifState {
                 case .idle, .loading:
                     HStack(spacing: 12) {
                         ProgressView()
-                        Text("Chargement du tarif…")
+                        Text("Chargement du tarif...")
                     }
                 case .failed(let message):
                     VStack(alignment: .leading, spacing: 8) {
@@ -168,7 +165,6 @@ private struct ResultatSection: View {
     }
 }
 
-
 private struct GraphiqueSection: View {
     let vm: RentabiliteViewModel
 
@@ -189,11 +185,6 @@ private struct GraphiqueSection: View {
         }
     }
 }
-
-
-
-
-
 
 #Preview {
     RentabiliteView()

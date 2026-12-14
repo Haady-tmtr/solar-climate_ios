@@ -11,12 +11,12 @@ import Observation
 @Observable
 final class RentabiliteViewModel {
 
-    // MARK: - Hypotheses modifiables par l'utilisateur
-    var coutDevis: Double?                      // nil = prix de reference (interpolation)
+    // hypotheses modifiables
+    var coutDevis: Double? // nil = prix de reference
     var tauxAutoconsommation = Constantes.tauxAutoconsommationParDefaut
     var hausseAnnuellePrix = Constantes.hausseAnnuellePrixParDefaut                
 
-    // MARK: - Donnees recues
+    // donnees recues
     struct ProductionEntree: Equatable {
         let annuelleKWh: Double
         let puissanceKWc: Double
@@ -31,12 +31,11 @@ final class RentabiliteViewModel {
         self.service = service
     }
 
-    /// Appelee quand F2 a calcule une production.
     func definirProduction(_ entree: ProductionEntree?) {
         production = entree
     }
 
-    /// Charge le tarif Base en vigueur (une seule fois tant que ça reussit).
+    // charge le tarif CRE une seule fois
     func chargerTarif() async {
         switch tarifState {
         case .loading, .loaded: return
@@ -52,7 +51,7 @@ final class RentabiliteViewModel {
         }
     }
 
-    // MARK: - Valeurs derivees (recalculees automatiquement)
+    // valeurs calculees
 
     var prixKWh: Double? {
         if case .loaded(let tarif) = tarifState { return tarif.partVariableTTC }
@@ -61,16 +60,13 @@ final class RentabiliteViewModel {
 
     var tarifRachatKWh: Double { Constantes.tarifRachatSurplusEuroParKWh }
 
-    /// Prix de reference de l'installation pour la puissance de F2.
     var coutReferenceEuros: Double? {
         guard let production else { return nil }
         return PrixInstallation.estimer(puissanceKWc: production.puissanceKWc)
     }
 
-    /// Le devis de l'utilisateur s'il en a saisi un, sinon le prix de reference.
     var coutRetenuEuros: Double? { coutDevis ?? coutReferenceEuros }
 
-    /// nil tant qu'il manque la production, le tarif ou le cout.
     var resultat: ResultatRentabilite? {
         guard let production, let prixKWh, let cout = coutRetenuEuros else { return nil }
         return Rentabilite.projeter(
@@ -84,7 +80,7 @@ final class RentabiliteViewModel {
             horizonAnnees: Constantes.horizonCalculAnnees)
     }
     
-    /// Vrai si le prix de reference est extrapole (hors plage) et que l'utilisateur n'a pas saisi de devis.
+    // vrai si la puissance sort de 3-9 kWc
     var prixReferenceExtrapole: Bool {
         guard coutDevis == nil, let production else { return false }
         return PrixInstallation.estHorsPlage(puissanceKWc: production.puissanceKWc)

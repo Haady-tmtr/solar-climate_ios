@@ -5,7 +5,6 @@
 //  Created by tplocal on 11/12/2026.
 //
 
-
 import Foundation
 import Observation
 
@@ -28,7 +27,7 @@ struct ResultatProduction {
     let mensuelles: [ProductionMensuelle]
     let annuelle: Double
     let irradiationAnnuelle: Double
-    let puissanceCrete: Double    // kWc, utile pour le prix de l'installation (F3)
+    let puissanceCrete: Double // kWc, utile pour F3
 }
 
 // ViewModel de F2.
@@ -61,7 +60,6 @@ final class ProductionViewModel {
         self.service = service
     }
 
-    // Charge la climatologie solaire du lieu.
     func load(latitude: Double, longitude: Double) async {
         state = .loading
 
@@ -74,15 +72,13 @@ final class ProductionViewModel {
             calculerProduction()
 
         } catch let error as NetworkError where error.isCancellation {
-            // Requête annulée après un changement de lieu.
+            // requete annulee (changement de lieu)
 
         } catch {
             state = .failed(error.localizedDescription)
         }
     }
-    
 
-    // Modifie la configuration de l'installation.
     func configurer(_ configuration: ConfigurationInstallation) {
         self.configuration = configuration
 
@@ -91,16 +87,14 @@ final class ProductionViewModel {
         }
     }
 
-    // Calcule les productions mensuelles et annuelle.
     private func calculerProduction() {
         guard let ensoleillement else { return }
 
         let coefficient: Double
         let puissanceCrete: Double
 
-
         switch configuration {
-        case .surface(let surface): // Cas 1 — L'utilisateur renseigne la surface (On utilise le rendement du module fixé à 20 %) : coeff = Surf * 0,20 * 0,80
+        case .surface(let surface): // coeff = surface * 0,20 * 0,80
             guard surface > 0, surface.isFinite else {
                 state = .failed("La surface doit être supérieure à zéro.")
                 return
@@ -108,7 +102,7 @@ final class ProductionViewModel {
             coefficient = surface * rendement * performanceRatio
             puissanceCrete = surface * rendement
 
-        case .puissanceCrete(let puissance): // Cas 2 — L'utilisateur renseigne la puissance crête (kWc): coeff = Pc $ 0,80
+        case .puissanceCrete(let puissance): // coeff = puissance * 0,80
             guard puissance > 0, puissance.isFinite else {
                 state = .failed("La puissance doit être supérieure à zéro.")
                 return
@@ -125,7 +119,7 @@ final class ProductionViewModel {
 
             return ProductionMensuelle(
                 mois: nomMois,
-                energie: irradiationJournaliere * jours * coefficient // E = H * j * coeff
+                energie: irradiationJournaliere * jours * coefficient // E = H * jours * coeff
             )
         }
 

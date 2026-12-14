@@ -1,8 +1,7 @@
 import SwiftUI
 import MapKit
 
-// Carte des detections : un petit cercle rouge par detection
-// (MapCircle plutot que des Marker, conseille par l'enonce quand il y a beaucoup de points)
+// un petit cercle rouge par detection (plus leger qu'un Marker)
 struct CarteFeux: View {
     let detections: [Detection]
     let latitude: Double

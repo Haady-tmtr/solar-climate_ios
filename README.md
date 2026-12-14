@@ -1,7 +1,7 @@
 # solar-climate_ios
 
 Projet M2 Développement Nomade Natif, Université d'Orléans.
-Binôme : Massinissa et Mohamed.
+Binôme : Massinissa CHABANE & Mohamed Haady Tiemtore.
 
 Application SwiftUI qui, pour n'importe quel lieu, répond à quatre questions :
 
@@ -25,7 +25,7 @@ Dans le simulateur, la position GPS se règle avec Features > Location > Custom 
 | Dossier | Contenu |
 |---|---|
 | `SolarClimate/Models` | Données : `LieuSelectionne` (lieu partagé), `Favori` (SwiftData), `Detection`, modèles décodés des API |
-| `SolarClimate/Services` | Accès aux API : `APIClient` (repris du cours), `PowerService`, `CREService`, `FIRMSService`, `RechercheLieuService`, `LocationManager` |
+| `SolarClimate/Services` | Accès aux API : `APIClient`, `PowerService`, `CREService`, `FIRMSService`, `RechercheLieuService`, `LocationManager` |
 | `SolarClimate/Calculs` | Fonctions pures, sans SwiftUI ni réseau, testées unitairement |
 | `SolarClimate/ViewModels` | Classes `@Observable` qui chargent les données et exposent un `LoadState` |
 | `SolarClimate/Views` | Écrans SwiftUI, sans appel réseau ni calcul |
@@ -42,7 +42,7 @@ Les services reçoivent leur `APIClient` par injection. Dans les tests, l'`APICl
   il est choisi directement ; sinon l'utilisateur le choisit dans une liste ou sur la carte.
 - **Lieu partagé** : un seul objet `LieuSelectionne` (`@Observable`) injecté avec `.environment` dans les quatre onglets.
   Chaque écran se recharge avec `.task(id: lieu.cle)` quand le lieu change.
-- **Favoris** : enregistrés avec SwiftData (comme l'exemple Librairie du cours), accessibles par le bouton menu en haut
+- **Favoris** : enregistrés avec SwiftData, accessibles par le bouton menu en haut
   à gauche. On peut en ajouter, en choisir un et en supprimer.
 - **Réglages simples** : le dernier lieu choisi et l'affichage préféré de F1 sont retenus avec `@AppStorage`.
 - **États** : chaque écran affiche un indicateur de chargement, un message d'erreur avec un bouton « Réessayer »,

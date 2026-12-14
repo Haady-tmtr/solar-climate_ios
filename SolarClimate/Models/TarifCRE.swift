@@ -12,8 +12,8 @@ struct CREReponse: Codable {
 }
 
 struct TarifCRE: Codable, Equatable {
-    let dateDebut: String      // gardée en texte : voir le piège des dates
-    let dateFin: String?       // nil = tarif actuellement ouvert
+    let dateDebut: String // garde en texte (format annee-jour-mois)
+    let dateFin: String? // nil = tarif en cours
     let puissanceSouscrite: Int
     let partFixeTTC: Double
     let partVariableTTC: Double

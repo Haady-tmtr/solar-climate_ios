@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// Plage de jours (UTC, bornes incluses) pour laquelle une source a des donnees.
+// jours couverts par une source
 struct PlageSource: Equatable {
     let debut: Date
     let fin: Date
@@ -18,20 +18,20 @@ struct SourceFIRMS: Equatable {
     let plage: PlageSource
 }
 
-/// Une requete FIRMS prete a etre envoyee : une source, un jour de depart, 1 a 5 jours.
+// une requete FIRMS : une source et 1 a 5 jours
 struct RequeteFIRMS: Equatable {
     let source: String
     let fenetre: FenetreFIRMS
 }
 
-/// "2026-12-13" -> minuit UTC de ce jour.
+// "2026-12-13" -> minuit UTC de ce jour.
 func jourUTC(texte: String) -> Date? {
     let morceaux = texte.split(separator: "-").compactMap { Int($0) }
     guard morceaux.count == 3 else { return nil }
     return calendrierUTC.date(from: DateComponents(year: morceaux[0], month: morceaux[1], day: morceaux[2]))
 }
 
-/// Lit la reponse de /api/data_availability (csv : data_id,min_date,max_date).
+// lit la reponse de data_availability
 func lireDisponibilites(csv: String) throws -> [String: PlageSource] {
     let lignes = csv.split(whereSeparator: \.isNewline)
     guard let enTete = lignes.first,
@@ -50,9 +50,7 @@ func lireDisponibilites(csv: String) throws -> [String: PlageSource] {
     return plages
 }
 
-/// Choisit, jour par jour, la source a utiliser : l'archive (SP) si elle couvre le jour,
-/// sinon le quasi reel (NRT). Regroupe ensuite les jours consecutifs de meme source
-/// en requetes. Les jours qu'aucune des deux sources ne couvre sont ignores.
+// pour chaque jour : archive SP si possible, sinon NRT
 func planifierRequetes(periode fenetres: [FenetreFIRMS],
                        archive: SourceFIRMS,
                        tempsReel: SourceFIRMS) -> [RequeteFIRMS] {

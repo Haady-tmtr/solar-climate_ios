@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// Réponse brute NASA POWER (climatologie).
+// reponse NASA POWER (climatologie)
 struct PowerClimatologieReponse: Codable {
     let properties: Properties
     struct Properties: Codable {
@@ -15,12 +15,9 @@ struct PowerClimatologieReponse: Codable {
     }
 }
 
-/// Ensoleillement moyen par mois, en kWh/m^2/jour
-/// (surface horizontale, ciel réel, moyenne 2001-2025).
+// ensoleillement moyen par mois en kWh/m2/jour (2001-2025)
 struct EnsoleillementClimatologique: Equatable {
-    /// 12 valeurs, de janvier à décembre.
     let parMois: [Double]
-    /// Moyenne annuelle fournie par la NASA.
     let moyenneAnnuelle: Double
 
     static let clesMois = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN",

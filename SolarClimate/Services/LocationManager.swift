@@ -1,6 +1,6 @@
 import CoreLocation
 
-// Position de l'appareil, repris du cours chapitre 11.5.2
+// position de l'appareil
 @MainActor
 @Observable
 final class LocationManager: NSObject, CLLocationManagerDelegate {

@@ -4,7 +4,7 @@ import SwiftUI
 struct FeuxView: View {
     @Environment(LieuSelectionne.self) private var lieu
     @State private var viewModel = FeuxViewModel()
-    // .regular sur iPad (ecran large), .compact sur iPhone
+    // .regular = iPad
     @Environment(\.horizontalSizeClass) private var tailleEcran
 
     var body: some View {
@@ -29,7 +29,6 @@ struct FeuxView: View {
                 ToolbarItem(placement: .topBarTrailing) { BoutonLieu() }
             }
         }
-        // se relance a chaque changement de lieu
         .task(id: lieu.cle) {
             await charger()
         }
@@ -41,7 +40,6 @@ struct FeuxView: View {
         }
     }
 
-    // periode et rayon choisis par l'utilisateur
     private var reglages: some View {
         @Bindable var vm = viewModel
 
@@ -67,12 +65,11 @@ struct FeuxView: View {
         }
     }
 
-    // les differents etats (comme PostsListView dans le cours)
     @ViewBuilder
     private var content: some View {
         switch viewModel.state {
         case .idle, .loading:
-            ProgressView("Chargement des détections…")
+            ProgressView("Chargement des détections...")
                 .padding(.top, 40)
         case .failed(let message):
             ContentUnavailableView {
@@ -116,7 +113,6 @@ struct FeuxView: View {
                 }
             }
 
-            // demande par l'enonce : une detection n'est pas un incendie
             Label("Une détection est un pixel chaud vu par le satellite, pas un incendie : un même feu peut donner des dizaines de détections.",
                   systemImage: "info.circle")
                 .font(.footnote)
@@ -131,10 +127,9 @@ struct FeuxView: View {
         }
     }
 
-    // ex : "14 août"
     private func jourLePlusActif(_ resume: ResumeFeux) -> String {
         if let jour = resume.jourLePlusActif {
-            // les jours FIRMS sont en UTC
+            // FIRMS est en UTC
             var format = Date.FormatStyle(timeZone: TimeZone(identifier: "UTC")!)
             format = format.day().month(.abbreviated)
             return jour.formatted(format)
@@ -142,7 +137,6 @@ struct FeuxView: View {
         return "-"
     }
 
-    // ex : "85 MW"
     private func feuLePlusFort(_ resume: ResumeFeux) -> String {
         if let feu = resume.feuLePlusFort {
             return "\(feu.frp.formatted(.number.precision(.fractionLength(0)))) MW"

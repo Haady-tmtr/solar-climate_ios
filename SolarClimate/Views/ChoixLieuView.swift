@@ -1,8 +1,7 @@
 import SwiftUI
 import MapKit
 
-// Ecran pour choisir le lieu : recherche, appui long sur la carte, ou position
-// (repris du cours chapitre 11 : PlaceSearchView et MyLocationMapView)
+// choix du lieu : recherche, appui long ou position
 struct ChoixLieuView: View {
     @Environment(LieuSelectionne.self) private var lieu
     @Environment(\.dismiss) private var dismiss
@@ -19,7 +18,7 @@ struct ChoixLieuView: View {
             VStack(spacing: 0) {
                 barreRecherche
 
-                // appui long sur la carte : MapReader donne les coordonnees du point touche
+                // appui long : MapReader donne les coordonnees du point
                 MapReader { proxy in
                     Map(position: $vm.position, selection: $repereTouche) {
                         ForEach(viewModel.resultats, id: \.self) { item in
@@ -59,13 +58,11 @@ struct ChoixLieuView: View {
                 }
             }
         }
-        // un repere touche sur la carte : on choisit ce lieu
         .onChange(of: repereTouche) {
             if let item = repereTouche {
                 choisir(item)
             }
         }
-        // la position est arrivee apres un appui sur "Ma position"
         .onChange(of: localisation.lastLocation) {
             if attendPosition, let position = localisation.lastLocation {
                 attendPosition = false
@@ -89,7 +86,7 @@ struct ChoixLieuView: View {
                         rechercheActive = false
                         Task {
                             await viewModel.rechercher()
-                            // un seul resultat : on le choisit directement (comme dans le cours)
+                            // un seul resultat : choisi directement
                             if viewModel.resultats.count == 1 {
                                 choisir(viewModel.resultats[0])
                             }
@@ -167,7 +164,7 @@ struct ChoixLieuView: View {
     }
 }
 
-// Bouton en haut de chaque onglet pour ouvrir le choix du lieu
+// bouton en haut a droite pour changer de lieu
 struct BoutonLieu: View {
     @Environment(LieuSelectionne.self) private var lieu
 

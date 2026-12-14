@@ -1,7 +1,5 @@
 import SwiftUI
 
-// Repris de l'exemple TabBoardResultats : une carte avec un titre, et une tuile de chiffre cle
-
 struct ChartCard<Content: View>: View {
     let title: String
     @ViewBuilder let content: Content

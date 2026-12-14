@@ -44,7 +44,7 @@ struct SourcesFIRMSTests {
         return planifierRequetes(periode: fenetres, archive: archive, tempsReel: tempsReel ?? self.tempsReel)
     }
 
-    // MARK: lecture de data_availability
+    // lecture de data_availability
 
     @Test func litLesDisponibilites() throws {
         let plages = try lireDisponibilites(csv: disponibilitesTest)
@@ -58,7 +58,7 @@ struct SourcesFIRMSTests {
         #expect(throws: ErreurCSV.self) { try lireDisponibilites(csv: "") }
     }
 
-    // MARK: choix de la source
+    // choix de la source
 
     @Test func unEteEntierEnArchive() {
         let requetes = plan(utc(2026, 6, 1), utc(2026, 8, 31))

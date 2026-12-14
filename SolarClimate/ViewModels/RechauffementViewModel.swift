@@ -1,10 +1,10 @@
 import Foundation
 import Observation
 
-// Ce qu'affiche l'ecran F1, calcule une seule fois apres le chargement
+// resultat affiche par F1
 struct ResultatRechauffement {
     let annees: [ValeurAnnuelle]
-    let moyenne: Double        // moyenne de toutes les annees
+    let moyenne: Double
     let pente: Double          // degres par an (droite de tendance)
     let total: Double          // rechauffement depuis la premiere annee
 
@@ -13,7 +13,7 @@ struct ResultatRechauffement {
     var derniereAnnee: Int { annees.last?.annee ?? 0 }
 }
 
-// ViewModel de F1 (meme principe que PostsViewModel dans le cours)
+// ViewModel de F1
 @MainActor
 @Observable
 final class RechauffementViewModel {
@@ -36,7 +36,7 @@ final class RechauffementViewModel {
                                                   pente: calculerPente(annees),
                                                   total: calculerRechauffement(annees)))
         } catch let error as NetworkError where error.isCancellation {
-            // requete annulee (on a change de lieu) : ce n'est pas une erreur
+            // requete annulee (changement de lieu)
         } catch {
             state = .failed(error.localizedDescription)
         }

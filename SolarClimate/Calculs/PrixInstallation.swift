@@ -8,9 +8,7 @@
 import Foundation
 
 enum PrixInstallation {
-    /// Prix TTC estimé d'une installation de `puissanceKWc`.
-    /// - Entre deux points de référence : interpolation linéaire.
-    /// - Hors plage (sous le premier ou au-dessus du dernier) : prix au kWc du point le plus proche.
+    // prix estime : interpolation entre les points de reference
     static func estimer(puissanceKWc: Double,
                         points: [Constantes.PointPrix] = Constantes.prixInstallation) -> Double? {
         let tries = points.sorted { $0.puissanceKWc < $1.puissanceKWc }
@@ -35,7 +33,7 @@ enum PrixInstallation {
         return nil
     }
     
-    /// Vrai si la puissance sort de la plage couverte par les points de reference.
+    // vrai si on sort de 3-9 kWc
     static func estHorsPlage(puissanceKWc: Double,
                              points: [Constantes.PointPrix] = Constantes.prixInstallation) -> Bool {
         let puissances = points.map(\.puissanceKWc)

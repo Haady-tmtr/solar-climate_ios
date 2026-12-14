@@ -8,13 +8,10 @@
 import Foundation
 
 enum ErreurCSV: Error {
-    /// Ce n'est pas un CSV de detections FIRMS (cle invalide, message d'erreur de l'API, reponse vide...).
     case enTeteInattendu
 }
 
-/// Lit le CSV renvoye par l'API FIRMS (une ligne par detection).
-/// Les colonnes sont retrouvees par leur nom : leur ordre n'a pas d'importance.
-/// Une ligne illisible est ignoree. Une en-tete seule donne une liste vide (aucune detection).
+// lit le CSV de FIRMS (colonnes retrouvees par leur nom)
 func lireDetections(csv: String) throws -> [Detection] {
     let lignes = csv.split(whereSeparator: \.isNewline)
     guard let enTete = lignes.first else { throw ErreurCSV.enTeteInattendu }
@@ -49,7 +46,7 @@ func lireDetections(csv: String) throws -> [Detection] {
     return detections
 }
 
-/// "2025-07-15" + "1157" (HHMM, UTC) -> Date. nil si illisible.
+// "2025-07-15" + "1157" -> Date (UTC)
 func dateAcquisition(jour: String, heure: String) -> Date? {
     let morceaux = jour.split(separator: "-").compactMap { Int($0) }
     guard morceaux.count == 3 else { return nil }

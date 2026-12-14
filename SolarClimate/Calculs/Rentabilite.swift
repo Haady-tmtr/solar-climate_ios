@@ -9,10 +9,7 @@ import Foundation
 
 enum Rentabilite {
 
-    /// Gain annuel en euros.
-    /// - Chaque kWh autoconsommé évite un achat : il fait économiser `prixKWh`.
-    /// - Chaque kWh injecté sur le réseau est racheté au tarif `tarifRachatKWh`.
-    /// `tauxAutoconsommation` est entre 0 et 1 (0,3 = 30 %).
+    // gain = autoconsomme x prix du kWh + injecte x tarif de rachat
     static func gainAnnuel(productionKWh: Double,
                            tauxAutoconsommation: Double,
                            prixKWh: Double,
@@ -23,20 +20,13 @@ enum Rentabilite {
         return autoconsomme * prixKWh + injecte * tarifRachatKWh
     }
 
-    /// Temps de retour simple en années = coût / gain annuel.
-    /// Renvoie nil si le gain est nul ou négatif (l'installation ne sera jamais amortie).
+    // temps de retour = cout / gain
     static func tempsDeRetourSimple(coutEuros: Double, gainAnnuelEuros: Double) -> Double? {
         guard coutEuros >= 0, gainAnnuelEuros > 0 else { return nil }
         return coutEuros / gainAnnuelEuros
     }
-    
-    
-    
-    /// Projette les gains annee par annee.
-    /// - La production baisse de `degradationAnnuelle` chaque annee.
-    /// - Le prix du kWh achete augmente de `hausseAnnuellePrix` chaque annee (0 = prix constant).
-    /// - Le tarif de rachat reste constant.
-    /// Le temps de retour est interpole dans l'annee ou le cumul depasse le cout.
+
+    // gains annee par annee (la production baisse, le prix monte)
     static func projeter(productionAnnee1KWh: Double,
                          tauxAutoconsommation: Double,
                          prixKWh: Double,

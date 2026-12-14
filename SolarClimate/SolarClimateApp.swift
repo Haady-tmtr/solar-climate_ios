@@ -3,10 +3,10 @@ import SwiftData
 
 @main
 struct SolarClimateApp: App {
-    // le lieu est partage par tous les onglets
+    // lieu partage par tous les onglets
     @State private var lieu = LieuSelectionne()
     
-    // Les vues F2 et F3 se parlent
+    // F3 utilise la production de F2
     @State private var productionVM = ProductionViewModel()
     @State private var rentabiliteVM = RentabiliteViewModel()
 

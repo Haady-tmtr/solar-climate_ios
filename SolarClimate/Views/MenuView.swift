@@ -1,8 +1,7 @@
 import SwiftUI
 import SwiftData
 
-// Menu ouvert par le bouton en haut a gauche : favoris et sources
-// (liste et suppression comme LibraryView dans l'exemple Librairie)
+// menu : favoris et sources
 struct MenuView: View {
     @Environment(LieuSelectionne.self) private var lieu
     @Environment(\.modelContext) private var context
@@ -33,7 +32,6 @@ struct MenuView: View {
                         Text("Aucun favori pour l'instant").foregroundStyle(.secondary)
                     }
                     ForEach(favoris) { favori in
-                        // toucher un favori le choisit comme lieu
                         Button {
                             lieu.choisir(nom: favori.nom, latitude: favori.latitude, longitude: favori.longitude)
                         } label: {
@@ -63,7 +61,6 @@ struct MenuView: View {
         }
     }
 
-    // vrai si ce lieu est deja enregistre (memes coordonnees)
     private func estDejaFavori(latitude: Double, longitude: Double) -> Bool {
         for favori in favoris {
             if abs(favori.latitude - latitude) < 0.01 && abs(favori.longitude - longitude) < 0.01 {
@@ -74,7 +71,7 @@ struct MenuView: View {
     }
 }
 
-// Bouton "hamburger" en haut a gauche de chaque onglet
+// bouton menu en haut a gauche
 struct BoutonMenu: View {
     @Environment(LieuSelectionne.self) private var lieu
 

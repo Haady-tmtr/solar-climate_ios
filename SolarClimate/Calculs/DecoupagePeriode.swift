@@ -7,33 +7,31 @@
 
 import Foundation
 
-/// Calendrier gregorien en UTC : FIRMS date ses detections en UTC.
+// FIRMS donne ses dates en UTC
 let calendrierUTC: Calendar = {
     var calendrier = Calendar(identifier: .gregorian)
     calendrier.timeZone = TimeZone(identifier: "UTC")!
     return calendrier
 }()
 
-/// Une requete FIRMS : `nombreDeJours` jours (1 a 5) a partir du jour UTC `debut`.
+// une requete FIRMS : 1 a 5 jours a partir de debut
 struct FenetreFIRMS: Equatable {
     let debut: Date            // minuit UTC
     let nombreDeJours: Int
 
-    /// Date au format YYYY-MM-DD attendu par l'API.
     var dateFIRMS: String {
         let c = calendrierUTC.dateComponents([.year, .month, .day], from: debut)
         return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
     }
 }
 
-/// Minuit UTC du jour calendaire de `date` tel que le voit `calendrier`
+// minuit UTC du jour choisi par l'utilisateur
 func jourUTC(de date: Date, calendrier: Calendar = .current) -> Date? {
     let c = calendrier.dateComponents([.year, .month, .day], from: date)
     return calendrierUTC.date(from: DateComponents(year: c.year, month: c.month, day: c.day))
 }
 
-/// Decoupe la periode [debut, fin] (jours inclus) en fenetres de `joursParFenetre` jours au plus.
-/// nil si la periode est inversee ou si `joursParFenetre` n'est pas entre 1 et 5.
+// decoupe la periode en morceaux de 5 jours (nil si inversee)
 func decouperPeriode(du debut: Date, au fin: Date,
                      joursParFenetre: Int = 5,
                      calendrier: Calendar = .current) -> [FenetreFIRMS]? {

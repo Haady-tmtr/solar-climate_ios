@@ -8,7 +8,7 @@ struct ContentView: View {
     @Environment(LieuSelectionne.self) private var lieu
     @State private var onglet: Onglet = .rechauffement
 
-    // dernier lieu choisi, retenu entre deux lancements (comme l'exemple AppStorage1)
+    // dernier lieu, retenu entre deux lancements
     @AppStorage("dernierNom") private var dernierNom = ""
     @AppStorage("derniereLatitude") private var derniereLatitude = 0.0
     @AppStorage("derniereLongitude") private var derniereLongitude = 0.0
@@ -36,13 +36,11 @@ struct ContentView: View {
         .sheet(isPresented: $lieu.montrerMenu) {
             MenuView()
         }
-        // au lancement : on reprend le dernier lieu
         .onAppear {
             if !dernierNom.isEmpty && !lieu.estChoisi {
                 lieu.choisir(nom: dernierNom, latitude: derniereLatitude, longitude: derniereLongitude)
             }
         }
-        // a chaque changement de lieu : on l'enregistre
         .onChange(of: lieu.cle) {
             if let nom = lieu.nom, let latitude = lieu.latitude, let longitude = lieu.longitude {
                 dernierNom = nom

@@ -1,8 +1,7 @@
 import SwiftUI
 import Charts
 
-// Courbe des temperatures moyennes par annee
-// (meme principe que SelectableEvolutionChart dans TabBoardResultats)
+// courbe des temperatures par annee
 struct GraphiqueTemperatures: View {
     let annees: [ValeurAnnuelle]
     let moyenne: Double
@@ -16,7 +15,6 @@ struct GraphiqueTemperatures: View {
                     .foregroundStyle(.red)
             }
 
-            // ligne de la moyenne en pointilles
             RuleMark(y: .value("Moyenne", moyenne))
                 .foregroundStyle(.primary)
                 .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 3]))

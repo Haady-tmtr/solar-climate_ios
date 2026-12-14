@@ -1,7 +1,6 @@
 import MapKit
 
-// Recherche d'un lieu a partir d'un texte (ville, adresse, pays)
-// Repris du cours chapitre 11.3.3 (MapKitPlaceSearch)
+// recherche d'un lieu par texte
 struct RechercheLieuService {
     func rechercher(_ texte: String) async throws -> [MKMapItem] {
         let request = MKLocalSearch.Request()
@@ -12,13 +11,12 @@ struct RechercheLieuService {
             let response = try await MKLocalSearch(request: request).start()
             return response.mapItems
         } catch let error as MKError where error.code == .placemarkNotFound {
-            // aucun resultat : on renvoie une liste vide
             return []
         }
     }
 }
 
-// Repris du cours chapitre 11.3.2 : coordonnees et adresse d'un MKMapItem
+// coordonnees et adresse d'un lieu trouve
 extension MKMapItem {
     var mapCoordinate: CLLocationCoordinate2D {
         if #available(iOS 26, *) {

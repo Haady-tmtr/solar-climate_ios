@@ -38,7 +38,6 @@ struct GraphiqueGainsCumules: View {
                     .foregroundStyle(.green)
             }
 
-            // ligne du cout de l'installation
             RuleMark(y: .value("Coût", coutEuros))
                 .foregroundStyle(.red)
                 .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
