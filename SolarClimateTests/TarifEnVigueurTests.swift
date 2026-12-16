@@ -19,9 +19,31 @@ struct TarifEnVigueurTests {
         #expect(resultat?.partVariableTTC == 0.2001)
     }
 
+    @Test func ignoreLesAutresPuissances() {
+        let tarifs = [
+            tarif(debut: "2026-01-08", fin: nil, puissance: 3, variable: 0.25),
+            tarif(debut: "2026-01-08", fin: nil, puissance: 6, variable: 0.2001)
+        ]
+        let resultat = TarifElectricite.enVigueur(parmi: tarifs, puissance: 6)
+        #expect(resultat?.partVariableTTC == 0.2001)
+    }
+
+    @Test func puissanceAbsenteRenvoieNil() {
+        let tarifs = [tarif(debut: "2026-01-08", fin: nil, puissance: 3, variable: 0.25)]
+        #expect(TarifElectricite.enVigueur(parmi: tarifs, puissance: 6) == nil)
+    }
+
     @Test func aucuneLigneOuverteRenvoieNil() {
         let tarifs = [tarif(debut: "2025-01-08", fin: "2026-01-31", variable: 0.1952)]
         #expect(TarifElectricite.enVigueur(parmi: tarifs, puissance: 6) == nil)
     }
 
+    @Test func plusieursLignesOuvertesPrendLaPlusRecente() {
+        let tarifs = [
+            tarif(debut: "2026-01-02", fin: nil, variable: 0.194),
+            tarif(debut: "2026-01-08", fin: nil, variable: 0.2001)
+        ]
+        let resultat = TarifElectricite.enVigueur(parmi: tarifs, puissance: 6)
+        #expect(resultat?.partVariableTTC == 0.2001)
+    }
 }

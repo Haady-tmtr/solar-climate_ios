@@ -39,7 +39,26 @@ struct SourcesFIRMSTests {
 
     // lecture de data_availability
 
+    @Test func litLesDisponibilites() throws {
+        let plages = try lireDisponibilites(csv: disponibilitesTest)
+        #expect(plages.count == 12)
+        #expect(plages["VIIRS_NOAA20_SP"] == PlageSource(debut: utc(2018, 4, 1), fin: utc(2026, 8, 31)))
+        #expect(plages["VIIRS_NOAA20_NRT"]?.debut == utc(2026, 9, 1))
+    }
+
+    @Test func unMessageDErreurLeveUneErreur() {
+        #expect(throws: ErreurCSV.self) { try lireDisponibilites(csv: "Invalid MAP_KEY.") }
+        #expect(throws: ErreurCSV.self) { try lireDisponibilites(csv: "") }
+    }
+
     // choix de la source
+
+    @Test func unEteEntierEnArchive() {
+        let requetes = plan(utc(2026, 6, 1), utc(2026, 8, 31))
+        #expect(requetes.count == 19)
+        #expect(requetes.allSatisfy { $0.source == "SP" })
+        #expect(requetes.map(\.fenetre.nombreDeJours).reduce(0, +) == 92)
+    }
 
     @Test func uneFenetreACheval() {
         // 30 aout -> 3 septembre : 2 jours d'archive, puis 3 jours de quasi reel
@@ -50,4 +69,38 @@ struct SourcesFIRMSTests {
         ])
     }
 
+    @Test func toutEnQuasiReel() {
+        let requetes = plan(utc(2026, 12, 1), utc(2026, 12, 5))
+        #expect(requetes == [
+            RequeteFIRMS(source: "NRT", fenetre: FenetreFIRMS(debut: utc(2026, 12, 1), nombreDeJours: 5))
+        ])
+    }
+
+    @Test func lesJoursFutursSontIgnores() {
+        // le quasi reel s'arrete au 13 : les 14 et 15 n'existent pas encore
+        let requetes = plan(utc(2026, 12, 12), utc(2026, 12, 15))
+        #expect(requetes == [
+            RequeteFIRMS(source: "NRT", fenetre: FenetreFIRMS(debut: utc(2026, 12, 12), nombreDeJours: 2))
+        ])
+    }
+
+    @Test func avantLesPremieresDonneesRienAInterroger() {
+        #expect(plan(utc(2010, 7, 1), utc(2010, 7, 5)).isEmpty)
+    }
+
+    @Test func unTrouEntreLesDeuxSourcesEstIgnore() {
+        // le quasi reel ne commence que le 2 septembre : le 1er septembre n'est couvert par personne
+        let tardif = SourceFIRMS(nom: "NRT", plage: PlageSource(debut: utc(2026, 9, 2), fin: utc(2026, 12, 13)))
+        let requetes = plan(utc(2026, 8, 30), utc(2026, 9, 3), tempsReel: tardif)
+        #expect(requetes == [
+            RequeteFIRMS(source: "SP", fenetre: FenetreFIRMS(debut: utc(2026, 8, 30), nombreDeJours: 2)),
+            RequeteFIRMS(source: "NRT", fenetre: FenetreFIRMS(debut: utc(2026, 9, 2), nombreDeJours: 2))
+        ])
+    }
+
+    @Test func lArchivePrimeEnCasDeChevauchement() {
+        let precoce = SourceFIRMS(nom: "NRT", plage: PlageSource(debut: utc(2026, 8, 25), fin: utc(2026, 12, 13)))
+        let requetes = plan(utc(2026, 8, 30), utc(2026, 8, 31), tempsReel: precoce)
+        #expect(requetes.map(\.source) == ["SP"])
+    }
 }
