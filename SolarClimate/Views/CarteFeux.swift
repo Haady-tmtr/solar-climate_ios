@@ -18,10 +18,11 @@ struct CarteFeux: View {
             Marker("Lieu", systemImage: "mappin", coordinate: centre)
                 .tint(.blue)
 
+            // cercle plus grand quand on regarde plus loin (50 km -> 1,5 km)
             ForEach(detections) { detection in
                 MapCircle(center: CLLocationCoordinate2D(latitude: detection.latitude,
                                                          longitude: detection.longitude),
-                          radius: 400)
+                          radius: rayonKm * 30)
                     .foregroundStyle(.red.opacity(0.6))
             }
         }
