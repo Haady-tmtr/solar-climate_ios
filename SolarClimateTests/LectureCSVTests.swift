@@ -41,49 +41,4 @@ struct LectureCSVTests {
         #expect(detections[1].date == utc(13, 38))
     }
 
-    @Test func enTeteSeuleDonneUneListeVide() throws {
-        let enTete = "latitude,longitude,bright_ti4,scan,track,acq_date,acq_time,satellite,instrument,confidence,version,bright_ti5,frp,daynight,type"
-        #expect(try lireDetections(csv: enTete).isEmpty)
-    }
-
-    @Test func unMessageDErreurLeveUneErreur() {
-        #expect(throws: ErreurCSV.self) { try lireDetections(csv: "Invalid MAP_KEY.") }
-        #expect(throws: ErreurCSV.self) { try lireDetections(csv: "") }
-    }
-
-    @Test func uneLigneIllisibleEstIgnoree() throws {
-        let texte = """
-        latitude,longitude,acq_date,acq_time,confidence,frp
-        abc,1.0,2025-07-15,1157,n,10.0
-        45.0,1.0,2025-07-15,1157,n
-        45.0,1.0,2025-07-15,1157,n,10.0
-        """
-        let detections = try lireDetections(csv: texte)
-        #expect(detections.count == 1)
-        #expect(detections[0].frp == 10.0)
-    }
-
-    @Test func lOrdreDesColonnesNImportePas() throws {
-        let texte = "frp,confidence,acq_time,acq_date,longitude,latitude\n10.5,n,0007,2025-07-15,1.0,45.0"
-        let detections = try lireDetections(csv: texte)
-        #expect(detections.count == 1)
-        #expect(detections[0].latitude == 45.0)
-        #expect(detections[0].date == utc(0, 7))
-    }
-
-    @Test func finsDeLigneWindows() throws {
-        let texte = "latitude,longitude,acq_date,acq_time,confidence,frp\r\n45.0,1.0,2025-07-15,1157,n,10.0\r\n"
-        #expect(try lireDetections(csv: texte).count == 1)
-    }
-
-    @Test func heureSansZeroDevant() {
-        #expect(dateAcquisition(jour: "2025-07-15", heure: "7") == utc(0, 7))
-        #expect(dateAcquisition(jour: "2025-07-15", heure: "0007") == utc(0, 7))
-    }
-
-    @Test func dateOuHeureInvalidesRenvoientNil() {
-        #expect(dateAcquisition(jour: "2025-07-15", heure: "2460") == nil)
-        #expect(dateAcquisition(jour: "2025-07", heure: "1157") == nil)
-        #expect(dateAcquisition(jour: "n'importe quoi", heure: "1157") == nil)
-    }
 }

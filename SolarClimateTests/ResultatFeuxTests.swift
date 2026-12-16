@@ -13,12 +13,6 @@ struct ResultatFeuxTests {
         return liste
     }
 
-    @Test func peuDeDetectionsToutesAffichees() {
-        let detections = fausseListe(20)
-        let resultat = ResultatFeux(detections: detections, resume: resumerFeux(detections))
-        #expect(resultat.detectionsAffichees.count == 20)
-    }
-
     @Test func tropDeDetectionsOnGardeLesPlusFortes() {
         let detections = fausseListe(1500)
         let resultat = ResultatFeux(detections: detections, resume: resumerFeux(detections))

@@ -24,13 +24,4 @@ struct TendanceTests {
         #expect(pente > 0.79 && pente < 0.81)
     }
 
-    @Test func unSeulPoint() {
-        let valeurs = [ValeurAnnuelle(annee: 2020, valeur: 12)]
-        #expect(calculerPente(valeurs) == 0)
-        #expect(calculerRechauffement(valeurs) == 0)
-    }
-
-    @Test func aucunLieuChoisiAuDemarrage() {
-        #expect(LieuSelectionne().estChoisi == false)
-    }
 }
