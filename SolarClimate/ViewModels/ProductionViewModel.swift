@@ -1,10 +1,3 @@
-//
-//  ProductionViewModel.swift
-//  SolarClimate
-//
-//  Created by tplocal on 11/12/2026.
-//
-
 import Foundation
 import Observation
 

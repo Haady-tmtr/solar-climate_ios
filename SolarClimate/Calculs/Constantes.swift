@@ -1,10 +1,3 @@
-//
-//  Constantes.swift
-//  SolarClimate
-//
-//  Created by tplocal on 12/12/2026.
-//
-
 enum Constantes {
 
     // prix d'une installation (TTC), releves le 12/12/2026, remplaces par le devis s'il y en a un

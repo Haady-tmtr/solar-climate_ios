@@ -1,10 +1,3 @@
-//
-//  LectureCSV.swift
-//  SolarClimate
-//
-//  Created by tplocal on 13/12/2026.
-//
-
 import Foundation
 
 enum ErreurCSV: Error {

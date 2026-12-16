@@ -1,10 +1,3 @@
-//
-//  StatistiquesFeux.swift
-//  SolarClimate
-//
-//  Created by tplocal on 13/12/2026.
-//
-
 import Foundation
 
 // nombre, jour le plus actif et feu le plus fort (jours en UTC)
